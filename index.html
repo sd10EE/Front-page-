@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Front Page Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; }
+        
+        .a4-page {
+            width: 210mm;
+            height: 297mm;
+            padding: 20mm;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .custom-underline {
+            text-decoration: underline;
+            text-underline-offset: 6px; 
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            border-top: 1pt solid #ccc; 
+            width: 100%;
+            margin: 8pt 0;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .no-print { display: none !important; }
+            .a4-page { margin: 0; border: none; box-shadow: none; width: 100%; height: 100%; }
+            @page { size: A4; margin: 0; }
+        }
+
+        .input-field { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; outline: none; font-size: 14px; }
+        label { font-family: sans-serif; font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col items-center pb-10">
+
+    <div class="no-print bg-white p-6 rounded-xl shadow-md my-8 w-full max-w-xl border-t-4 border-green-600 font-sans">
+        <h2 class="text-xl font-bold mb-4 text-center text-gray-700">Assignment Details</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+                <label>Department Name</label>
+                <input type="text" id="inDept" oninput="sync()" placeholder="Electrical Engineering" class="input-field">
+            </div>
+            <div>
+                <label>Assignment No.</label>
+                <input type="text" id="inAsgn" oninput="sync()" placeholder="03" class="input-field">
+            </div>
+            <div>
+                <label>Subject Code</label>
+                <input type="text" id="inSubCode" oninput="sync()" placeholder="EET-014" class="input-field">
+            </div>
+            <div class="md:col-span-2">
+                <label>Subject Name</label>
+                <input type="text" id="inSubName" oninput="sync()" placeholder="Power Electronics" class="input-field">
+            </div>
+            <div>
+                <label>My Name</label>
+                <input type="text" id="inName" oninput="sync()" placeholder=" " class="input-field">
+            </div>
+            <div>
+                <label>Roll No.</label>
+                <input type="text" id="inRoll" oninput="sync()" placeholder="Enter Roll Number" class="input-field">
+            </div>
+            <div class="md:col-span-2">
+                <label>Year / Sem</label>
+                <input type="text" id="inYear" oninput="sync()" placeholder="3rd / 6th" class="input-field">
+            </div>
+            <div class="md:col-span-2 border-t pt-2 mt-2">
+                <label>Faculty Name</label>
+                <input type="text" id="inFacName" oninput="sync()" placeholder="Mr. / Ms." class="input-field">
+            </div>
+            <div>
+                <label>Designation</label>
+                <input type="text" id="inFacDesig" oninput="sync()" placeholder="Assistant Professor In" class="input-field">
+            </div>
+            <div>
+                <label>Department (Faculty)</label>
+                <input type="text" id="inFacDept" oninput="sync()" placeholder="Dept. of EE" class="input-field">
+            </div>
+        </div>
+        <button onclick="downloadPDF()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow mt-6 transition-all">
+            Download PDF
+        </button>
+    </div>
+
+    <main id="assignment-page" class="a4-page text-black text-center">
+        
+        <div class="w-full">
+            <h1 class="text-2xl font-bold uppercase leading-tight tracking-tight px-4">THDC Institute of Hydropower Engineering and Technology</h1>
+            <h2 class="text-lg font-bold mt-1">Tehri Garhwal (Uttarakhand)</h2>
+            <div class="my-4">
+                <img src="./logo.png" alt="THDC Logo" style="width: 170px;" class="mx-auto h-auto object-contain">
+            </div>
+        </div>
+
+        <div class="w-full">
+            <div class="divider"></div>
+            <h3 class="text-xl font-bold italic py-1">Department of <span id="outDept">-------</span></h3>
+            <div class="divider"></div>
+        </div>
+
+        <div class="w-full">
+            <p class="text-2xl font-bold uppercase tracking-widest py-1">ASSIGNMENT NO. - <span id="outAsgn">--</span></p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="w-full space-y-4 py-2">
+            <p class="text-xl"><span class="font-bold">Subject Name:</span> <span id="outSubName">-------</span></p>
+            <p class="text-xl"><span class="font-bold">Subject Code:</span> <span id="outSubCode">-------</span></p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="w-full">
+            <p class="text-xl custom-underline mb-4">Submitted By:</p>
+            <div class="space-y-2 text-xl">
+                <p><span class="font-bold">Name:</span> <span id="outName">-------</span></p>
+                <p><span class="font-bold">Roll Number:</span> <span id="outRoll">-------</span></p>
+                <p><span class="font-bold">Year / Semester:</span> <span id="outYear">-------</span></p>
+            </div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="w-full">
+            <p class="text-xl custom-underline mb-4">Submitted To:</p>
+            <div class="space-y-1 text-xl">
+                <p class="font-bold"><span id="outFacName">-------</span></p>
+                <p id="outFacDesig">-------</p>
+                <p id="outFacDept">-------</p>
+                <p class="font-bold mt-1 text-lg">THDC-IHET</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function sync() {
+            const map = {
+                'inDept': 'outDept',
+                'inAsgn': 'outAsgn',
+                'inSubName': 'outSubName',
+                'inSubCode': 'outSubCode',
+                'inName': 'outName',
+                'inRoll': 'outRoll',
+                'inYear': 'outYear',
+                'inFacName': 'outFacName',
+                'inFacDesig': 'outFacDesig',
+                'inFacDept': 'outFacDept'
+            };
+
+            for (let key in map) {
+                let val = document.getElementById(key).value;
+                document.getElementById(map[key]).innerText = val || "-------";
+            }
+        }
+
+        function downloadPDF() {
+            const name = document.getElementById("inName").value.trim() || "Student";
+            const code = document.getElementById("inSubCode").value.trim() || "Asgn";
+            const originalTitle = document.title;
+            document.title = name + "_" + code;
+            window.print();
+            setTimeout(() => { document.title = originalTitle; }, 1000);
+        }
+    </script>
+</body>
+</html>
